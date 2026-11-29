@@ -458,15 +458,19 @@
         description="Collect files and text across independent shelves."
       />{/if}
     {#snippet information()}{#if current}<InformationList
+          icon={FolderOpen}
           entries={[
+            { label: 'Type', value: 'File', summary: 'title' },
             {
               label: 'Storage',
+              summary: 'secondary',
               value: current.owned ? 'Tooki copy' : 'Original reference',
             },
             { label: 'Path', value: current.path },
             { label: 'Available', value: itemDetail?.exists ? 'Yes' : 'No' },
             {
               label: 'Size',
+              summary: 'primary',
               value:
                 itemDetail?.bytes == null
                   ? '—'

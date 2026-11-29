@@ -95,7 +95,5 @@
     flex: 1;
     width: 100%;
     resize: none;
-    font: inherit;
-    line-height: 1.6;
   }
 </style>

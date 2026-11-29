@@ -1,7 +1,15 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { Info, X } from '@lucide/svelte';
-  let { title, children }: { title: string; children: Snippet } = $props();
+  let {
+    title,
+    children,
+    triggerContent,
+  }: {
+    title: string;
+    children: Snippet;
+    triggerContent?: Snippet;
+  } = $props();
   const id = $props.id();
   let trigger: HTMLButtonElement;
   let panel: HTMLDivElement;
@@ -40,7 +48,10 @@
   aria-haspopup="dialog"
   aria-expanded={open}
   aria-controls={id}
-  onclick={toggle}><Info size={14} /></button
+  onclick={toggle}
+  >{#if triggerContent}{@render triggerContent()}{:else}<Info
+      size={14}
+    />{/if}</button
 >
 <div
   bind:this={panel}

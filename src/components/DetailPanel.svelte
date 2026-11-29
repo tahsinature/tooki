@@ -31,15 +31,17 @@
         ><Pin size={12} /> Pinned</span
       >{/if}
   </div>
-  <div class="document-preview" class:code-preview={item.kind === 'code'}>
+  <div class="document-preview">
     <Icon size={25} strokeWidth={1.3} />
     <pre>{item.content}</pre>
   </div>
   {#snippet information()}
     <InformationList
+      icon={Icon}
       entries={[
         {
           label: 'Type',
+          summary: 'title',
           value:
             item.kind === 'code'
               ? 'Code'
@@ -47,8 +49,12 @@
                 ? 'Link'
                 : 'Text',
         },
-        { label: 'Characters', value: item.content.length },
-        { label: 'Source', value: item.source },
+        {
+          label: 'Characters',
+          value: `${item.content.length} characters`,
+          summary: 'primary',
+        },
+        { label: 'Source', value: item.source, summary: 'secondary' },
         { label: 'Copied', value: item.time },
       ]}
     />

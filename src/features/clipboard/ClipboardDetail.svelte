@@ -1,4 +1,13 @@
 <script lang="ts">
+  import { FileText, Image, Link, Code, Folder, Palette } from '@lucide/svelte';
+  const icons = {
+    text: FileText,
+    image: Image,
+    link: Link,
+    code: Code,
+    file: Folder,
+    color: Palette,
+  };
   import { request, type Clip, type FileImagePreview } from './api';
   import DetailLayout from '../../components/DetailLayout.svelte';
   import InformationList from '../../components/InformationList.svelte';
@@ -112,24 +121,37 @@
   {#snippet information()}
     {#if clip}
       <InformationList
+        icon={icons[clip.kind]}
         entries={[
-          { label: 'Type', value: clip.kind },
+          {
+            label: 'Type',
+            value: clip.kind.charAt(0).toUpperCase() + clip.kind.slice(1),
+            summary: 'title',
+          },
           ...(clip.kind === 'image' || fileImage
             ? [
                 {
                   label: 'Dimensions',
+                  summary: 'primary' as const,
                   value: `${fileImage?.width ?? clip.width} × ${fileImage?.height ?? clip.height} px`,
                 },
               ]
             : []),
           {
             label: 'Size',
+            summary:
+              clip.kind === 'image' || fileImage ? 'secondary' : 'primary',
             value:
               clip.bytes >= 1048576
                 ? `${(clip.bytes / 1048576).toFixed(1)} MB`
                 : `${Math.ceil(clip.bytes / 1024)} KB`,
           },
-          { label: 'Source', value: clip.source || 'Unknown' },
+          {
+            label: 'Source',
+            value: clip.source || 'Unknown',
+            summary:
+              clip.kind === 'image' || fileImage ? undefined : 'secondary',
+          },
           { label: 'Copied', value: new Date(clip.copiedAt).toLocaleString() },
           { label: 'Times copied', value: clip.copies },
         ]}

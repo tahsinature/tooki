@@ -124,13 +124,6 @@
         size={12}
         class="muted"
       />{:else}<Pin size={12} class="muted" />{/if}{/if}
-  <span class="row-metadata"
-    >{item.metadata ??
-      (item.kind === 'command'
-        ? 'Command'
-        : item.kind === 'link'
-          ? 'Link'
-          : item.kind.charAt(0).toUpperCase() + item.kind.slice(1))}</span
-  >
+  {#if item.metadata}<span class="row-metadata">{item.metadata}</span>{/if}
   <span class="row-enter" aria-hidden="true"><Keycap text="↵" /></span>
 </button>
