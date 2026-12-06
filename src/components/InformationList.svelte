@@ -28,13 +28,19 @@
     <span class="information-icon" aria-hidden="true"
       ><Icon size={18} strokeWidth={1.7} /></span
     >
-    {#each summary as entry}
-      <span
-        class="information-{entry.summary}"
-        aria-label={`${entry.label}: ${entry.value}`}
-        title={`${entry.label}: ${entry.value}`}>{entry.value}</span
-      >
-    {/each}
+    <div class="information-summary">
+      {#each summary as entry, index}
+        <span class="information-entry">
+          {#if index > 0}<span class="information-separator" aria-hidden="true"
+              >·</span
+            >{/if}
+          <span
+            aria-label={`${entry.label}: ${entry.value}`}
+            title={`${entry.label}: ${entry.value}`}>{entry.value}</span
+          >
+        </span>
+      {/each}
+    </div>
     <InfoPopover title="More information">
       {#snippet triggerContent()}<Ellipsis size={18} />{/snippet}
       <dl class="information-details">

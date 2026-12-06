@@ -302,30 +302,38 @@ input:focus {
 .information-strip {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px 12px;
+  gap: 12px;
   min-height: 32px;
 }
 .information-icon {
   display: inline-flex;
+  flex-shrink: 0;
   color: var(--muted);
 }
-.information-title {
-  font-size: 15px;
-  padding-right: 12px;
-  border-right: 1px solid var(--line);
-}
-.information-primary {
+.information-summary {
+  display: flex;
   flex: 1;
-  font-size: 17px;
-}
-.information-secondary {
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  min-width: 0;
   font-size: 14px;
-  color: var(--muted);
+  line-height: 1.5;
 }
-.information-strip > span {
+.information-entry {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.information-entry > span:last-child {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+.information-separator {
+  flex-shrink: 0;
+  color: var(--muted);
 }
 .information-details {
   display: grid;
